@@ -1,0 +1,28 @@
+<div class="container">
+  <h2>Gerenciar Gastos</h2>
+
+  <div *ngIf="carregando">Carregando...</div>
+  <p class="error" *ngIf="erro">{{ erro }}</p>
+
+  <div class="filtro">
+    <label for="cat">Filtrar por categoria:</label>
+    <select id="cat" [(ngModel)]="categoriaFiltro" (change)="filtrar()">
+      <option value="">Todas</option>
+      <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+    </select>
+  </div>
+
+  <div class="list">
+    <div class="item" *ngFor="let g of gastosFiltrados">
+      <p><strong>{{ g.descricao }}</strong></p>
+      <p>R$ {{ g.valor }}</p>
+      <p>{{ g.categoria }}</p>
+      <p>{{ g.data | date:'dd/MM/yyyy' }}</p>
+
+      <div class="actions">
+        <button class="btn danger" (click)="excluir(g._id!)">Excluir</button>
+        <button class="btn edit" (click)="alterar(g._id!)">Editar</button>
+      </div>
+    </div>
+  </div>
+</div>

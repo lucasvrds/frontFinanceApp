@@ -1,0 +1,43 @@
+<div class="container">
+  <h2>Adicionar Gastos</h2>
+
+  <div class="card">
+    <div class="form-group">
+      <label>Descrição *</label>
+      <input type="text" [(ngModel)]="descricao" />
+    </div>
+
+    <div class="form-group">
+      <label>Valor *</label>
+      <input type="number" step="0.1" [(ngModel)]="valor" />
+    </div>
+
+    <div class="form-group">
+      <label>Categoria *</label>
+      <select [(ngModel)]="categoriaSelecionada" (change)="aoTrocarCategoria()">
+        <option value="">Selecione...</option>
+        <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+        <option value="nova">Nova categoria</option>
+      </select>
+    </div>
+
+    <div class="form-group" *ngIf="criandoNovaCategoria">
+      <label>Nova categoria *</label>
+      <input type="text" [(ngModel)]="novaCategoria" />
+    </div>
+
+    <div class="form-group">
+      <label>Data *</label>
+      <input type="date" [(ngModel)]="data" />
+    </div>
+
+    <button class="btn success"
+            (click)="salvar()"
+            [disabled]="!descricao || !valor || !(categoriaSelecionada || novaCategoria) || !data || salvando">
+      {{ salvando ? 'Salvando...' : 'Salvar Gasto' }}
+    </button>
+
+    <p class="success-msg" *ngIf="sucesso">Gasto adicionado com sucesso!</p>
+    <p class="error-msg" *ngIf="erro">{{ erro }}</p>
+  </div>
+</div>

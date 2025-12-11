@@ -1,0 +1,55 @@
+h2 {
+    text-align: center;
+}
+
+.container {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 10px;
+  box-shadow: 0 0 5px #ccc;
+}
+
+.form-group {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group input {
+  padding: 6px;
+  font-size: 16px;
+}
+
+.btn-area {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+.btn {
+  padding: 10px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.success {
+  background: #4caf50;
+  color: #fff;
+}
+
+.danger {
+  background: #e53935;
+  color: #fff;
+}
+
+.btn.danger {
+    margin-right: 10px;
+}

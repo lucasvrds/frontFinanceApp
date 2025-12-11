@@ -1,0 +1,61 @@
+h2 {
+  text-align: center;
+}
+
+.container {
+  max-width: 500px;
+  margin: 20px auto;
+}
+
+.card {
+  background: #f6f6f6;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+input,
+select {
+  padding: 10px;
+  border: 1px solid #777;
+  border-radius: 6px;
+  font-size: 15px;
+  background: white;
+}
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: none;
+  background: #2ecc71;
+  color: #fff;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.success-msg {
+  color: green;
+  margin-top: 10px;
+}
+
+.error-msg {
+  color: red;
+  margin-top: 10px;
+}
